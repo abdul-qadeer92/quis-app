@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz App</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>Quiz Application</h1>
+
+<div id="home">
+
+<div class="cards">
+
+<div class="card1" onclick="startQuiz('html')">
+<h2>HTML Quiz</h2>
+<p>15 Questions</p>
+</div>
+
+<div class="card2" onclick="startQuiz('css')">
+<h2>CSS Quiz</h2>
+<p>15 Questions</p>
+</div>
+
+<div class="card3" onclick="startQuiz('js')">
+<h2>JavaScript Quiz</h2>
+<p>15 Questions</p>
+</div>
+
+</div>
+
+</div>
+
+<div id="quizBox">
+
+<div id="timer">15:00</div>
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+<button onclick="nextQuestion()">Next</button>
+<button onclick="submitQuiz()">Submit</button>
+
+</div>
+
+<div id="result"></div>
+
+<script>
+
+const questions = {
+
+html:[
+{q:"HTML stands for?",a:["Hyper Text Markup Language","Home Tool","Hyper Tool","None"],c:0},
+{q:"HTML file extension?",a:[".html",".css",".js",".java"],c:0},
+{q:"Heading tag?",a:["<h1>","<head>","<p>","<div>"],c:0},
+{q:"Paragraph tag?",a:["<p>","<h1>","<div>","<br>"],c:0},
+{q:"Image tag?",a:["<img>","<image>","<pic>","<src>"],c:0},
+{q:"Link tag?",a:["<a>","<link>","<href>","<url>"],c:0},
+{q:"Line break tag?",a:["<br>","<hr>","<p>","<b>"],c:0},
+{q:"Bold tag?",a:["<b>","<stronger>","<bold>","<bl>"],c:0},
+{q:"Table tag?",a:["<table>","<tb>","<tr>","<td>"],c:0},
+{q:"Form tag?",a:["<form>","<input>","<label>","<button>"],c:0},
+{q:"List tag?",a:["<ul>","<li>","Both","None"],c:2},
+{q:"HTML is?",a:["Language","Programming Language","Database","OS"],c:0},
+{q:"Input tag?",a:["<input>","<field>","<text>","<type>"],c:0},
+{q:"Body tag?",a:["<body>","<main>","<section>","<html>"],c:0},
+{q:"HTML current version?",a:["HTML5","HTML4","HTML3","HTML2"],c:0}
+],
+
+css:[
+{q:"CSS stands for?",a:["Cascading Style Sheets","Creative Style","Computer Style","None"],c:0},
+{q:"CSS used for?",a:["Styling","Database","Logic","Server"],c:0},
+{q:"Color property?",a:["color","font","background","text"],c:0},
+{q:"Background property?",a:["background","bg","back","image"],c:0},
+{q:"Center text?",a:["text-align:center","align:center","center","text:center"],c:0},
+{q:"Margin property?",a:["margin","padding","space","gap"],c:0},
+{q:"Padding property?",a:["padding","margin","space","gap"],c:0},
+{q:"ID selector?",a:["#","#id",".","*"],c:0},
+{q:"Class selector?",a:[".","#","*","@"],c:0},
+{q:"Universal selector?",a:["*",".","#","@"],c:0},
+{q:"Font size property?",a:["font-size","size","font","text"],c:0},
+{q:"Border property?",a:["border","outline","line","frame"],c:0},
+{q:"Display flex?",a:["display:flex","flex:true","display:block","flex"],c:0},
+{q:"CSS file extension?",a:[".css",".html",".js",".php"],c:0},
+{q:"Responsive design uses?",a:["Media Query","Loop","Array","Object"],c:0}
+],
+
+js:[
+{q:"JavaScript is?",a:["Programming Language","Database","OS","Browser"],c:0},
+{q:"Variable keyword?",a:["let","loop","print","show"],c:0},
+{q:"Array uses?",a:["[]","{}","()","<>"],c:0},
+{q:"Object uses?",a:["{}","[]","()","<>"],c:0},
+{q:"Function keyword?",a:["function","fun","method","define"],c:0},
+{q:"If statement?",a:["if","check","when","cond"],c:0},
+{q:"Loop keyword?",a:["for","repeat","loop","again"],c:0},
+{q:"Console output?",a:["console.log()","print()","show()","echo()"],c:0},
+{q:"DOM means?",a:["Document Object Model","Data Object","Document Order","None"],c:0},
+{q:"Event click?",a:["onclick","click","onpress","press"],c:0},
+{q:"String in JS?",a:['"Hello"',"123","true","[]"],c:0},
+{q:"Boolean value?",a:["true","hello","123","[]"],c:0},
+{q:"JavaScript file?",a:[".js",".html",".css",".java"],c:0},
+{q:"Length property?",a:["length","size","count","total"],c:0},
+{q:"Alert box?",a:["alert()","message()","show()","popup()"],c:0}
+]
+
+};
+
+let quiz=[];
+let current=0;
+let score=0;
+let timer;
+let timeLeft=900;
+
+function startQuiz(type){
+
+quiz=questions[type];
+
+document.getElementById("home").style.display="none";
+document.getElementById("quizBox").style.display="block";
+
+showQuestion();
+startTimer();
+}
+
+function showQuestion(){
+
+let q=quiz[current];
+
+document.getElementById("question").innerHTML=
+(current+1)+". "+q.q;
+
+let html="";
+
+q.a.forEach((option,index)=>{
+
+html+=`
+<label class="option">
+<input type="radio" name="answer" value="${index}">
+${option}
+</label>
+`;
+
+});
+
+document.getElementById("options").innerHTML=html;
+}
+
+function nextQuestion(){
+
+let selected=document.querySelector('input[name="answer"]:checked');
+
+if(selected){
+
+if(Number(selected.value)===quiz[current].c){
+score++;
+}
+
+}
+
+current++;
+
+if(current<quiz.length){
+showQuestion();
+}else{
+submitQuiz();
+}
+}
+
+function startTimer(){
+
+timer=setInterval(()=>{
+
+let min=Math.floor(timeLeft/60);
+let sec=timeLeft%60;
+
+document.getElementById("timer").innerHTML=
+`${min}:${sec<10?'0'+sec:sec}`;
+
+timeLeft--;
+
+if(timeLeft<0){
+submitQuiz();
+}
+
+},1000);
+}
+
+function submitQuiz(){
+
+clearInterval(timer);
+
+document.getElementById("quizBox").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=
+`
+<h1>Quiz Finished</h1>
+<h2>Your Score: ${score} / 15</h2>
+<button onclick="location.reload()">Play Again</button>
+`;
+}
+
+</script>
+
+</body>
+</html>
+
+
